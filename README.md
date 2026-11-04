@@ -1,39 +1,236 @@
-# 🐍 Python Projects Portfolio
+# 🐍 Python Projects
 
-Welcome to my centralized repository for Python development! This repository serves as a showcase for a diverse range of practical Python projects—ranging from desktop applications and data visualization tools to automation scripts and API integrations. 
-
-Each project is designed to tackle a real-world problem, demonstrating clean code architecture, efficient module usage, and seamless user experiences.
+A collection of Python mini-projects covering image processing, puzzle solving, terminal utilities, data visualization, encryption, and more.
 
 ---
 
-## 📂 Repository Structure & Project Overview
+## 📂 Projects
 
-This repository is organized into distinct project directories, allowing for independent deployment and review. Below is an overview of the projects currently contained within this suite:
+### 1. 🖼️ Image Resizer (`resize.py`)
 
-### 1. 🎛️ QR Code Generator
-A lightweight script that automates the generation of high-quality Quick Response (QR) codes from user-provided URLs or alphanumeric strings.
-* **Core Functionality:** Cleans user input using whitespace stripping, instantiates structured matrix data using the `qrcode` library, converts payload arrays into graphical elements, and exports them cleanly to a local `.png` asset.
-* **Technical Highlights:** Streamlined scripting, local file I/O operations, structural payload generation.
+A simple batch image resizer that processes all `.jpg`, `.jpeg`, and `.png` images from a given folder and resizes them to **800×600** pixels.
 
-### 2. 📊 Expense Tracker with Data Visualization
-A comprehensive financial tracking system that parses, catalogs, and visually maps out personal or organizational expenditures.
-* **Core Functionality:** Aggregates incoming expense data by category and chronological periods, handles arithmetic summaries, and maps these datasets visually. It uses `matplotlib` to render multi-dimensional analytical diagrams (such as broken-down pie charts or trend bar graphs) for precise financial audits.
-* **Technical Highlights:** Structured data models, multi-axis visual rendering, color theory mapping via matplotlib engine, and localized data persistence.
+#### Features
+- Accepts a folder path as input
+- Supports `.jpg`, `.jpeg`, and `.png` formats
+- Saves resized images to a `resized/` output folder (created automatically)
 
-### 3. 🌤️ Dynamic Weather Desktop Application (GUI)
-A responsive desktop application that delivers real-time worldwide weather metrics inside a native Windowing environment.
-* **Core Functionality:** Provides a clean graphic user interface (GUI) built with `tkinter`. It captures user-specified city locations, passes concurrent payload requests via the `requests` HTTP client library to an external RESTful Weather API, handles status code checking, parses JSON payloads on the fly, and binds live metrics (temperature, humidity, atmospheric thresholds) back to UI labels.
-* **Technical Highlights:** Event-driven UI execution, asynchronous-style network calls via standard REST APIs, complex JSON parsing, and graceful error handling for missing network packets or bad input parameters.
+#### Requirements
+```
+Pillow
+```
 
-### 4. 🔐 Substitution Cipher Encryption Tool
-A lightweight cybersecurity script implementing a Monoalphabetic Substitution Cipher algorithm to dynamically encrypt and decrypt custom string sequences.
-
-* **Core Functionality:** Creates a standardized alphabet map array from alphanumeric characters, spaces, and punctuation constants. It creates a randomized matching cryptographic key array via runtime permutation. The script walks through individual characters, indexing them against the target mapping keys to yield encoded or decoded outputs.
-* **Technical Highlights:** Array mapping matrix manipulations, runtime pseudo-random indexing sequences, string serialization tracking, and terminal I/O streaming handlers.
+#### Usage
+```bash
+python resize.py
+# Enter path of the Image: <your_folder_path>
+```
 
 ---
 
+### 2. 🧩 Sudoku Solver (`suduko.py`)
 
+An advanced Sudoku solver that accepts input as a **2D array** or an **image file**. It uses bitmasking-based backtracking for fast solving and Tesseract OCR + OpenCV for image-based digit recognition.
 
+#### Features
+- Accepts a 9×9 Sudoku grid as a Python list or an image path
+- Detects and extracts Sudoku grid from images using OpenCV
+- Recognizes digits using Tesseract OCR (with multiple PSM modes for accuracy)
+- Solves using an optimized backtracking algorithm with **MRV (Minimum Remaining Values)** heuristic
+- Validates input grid for conflicts before solving
+- Pretty-prints the original and solved puzzle in the terminal
 
+#### Requirements
+```
+opencv-python
+numpy
+pytesseract
+Tesseract-OCR (installed separately — https://github.com/UB-Mannheim/tesseract/wiki)
+```
 
+> **Note:** Update the Tesseract executable path in the script if it differs from `C:/Program Files/Tesseract-OCR/tesseract.exe`.
+
+#### Usage
+```bash
+python suduko.py
+
+# For array input:
+# Enter Sudoku array or image path: [[5,3,0,...], ...]
+
+# For image input:
+# Enter Sudoku array or image path: path/to/sudoku_image.jpg
+```
+
+#### Example Output
+```
+Array input detected!
+
+Original Sudoku:
+-------------------------
+5 3 0 | 0 7 0 | 0 0 0
+...
+-------------------------
+
+Solving...
+
+Solved Sudoku:
+-------------------------
+5 3 4 | 6 7 8 | 9 1 2
+...
+-------------------------
+```
+
+---
+
+### 3. 🕐 Terminal Clock (`time.py`)
+
+A live ASCII art clock that displays the current time (`HH:MM:SS`) in the terminal, refreshing every second.
+
+#### Features
+- Renders large ASCII digit art for the current time
+- Updates every second with terminal screen clearing (no flicker)
+- Runs continuously until manually stopped (`Ctrl+C`)
+
+#### Requirements
+No external libraries — uses only Python built-ins (`time`, `datetime`).
+
+#### Usage
+```bash
+python time.py
+```
+
+#### Example Output
+```
+#####  #####  #  #####  #####  #####  #####
+#   #    #    #  #   #    #      #    #   #
+#   #    #    #  #####    #      #    #####
+#   #    #    #      #    #      #        #
+#####    #    #  #####  #####  #####  #####
+```
+
+---
+
+### 4. 💸 Expense Tracker (`expenseTracker.py`)
+
+A multi-day expense tracker with live bar and line chart visualization using Matplotlib.
+
+#### Features
+- Add multiple expense entries per day interactively
+- Track expenses across multiple days
+- Visualizes daily totals with both a **line chart** and **bar chart**
+
+#### Requirements
+```
+matplotlib
+```
+
+#### Usage
+```bash
+python expenseTracker.py
+```
+
+---
+
+### 5. 🔒 Password Encryptor (`passwordEncrypt.py`)
+
+A simple substitution-cipher-based text encryptor and decryptor using a randomly shuffled character key.
+
+#### Features
+- Encrypts any input text using a random character-mapping cipher
+- Decrypts the encrypted text back to the original in the same session
+- Uses all printable ASCII characters (letters, digits, punctuation, space)
+
+#### Requirements
+No external libraries — uses only Python built-ins (`random`, `string`).
+
+#### Usage
+```bash
+python passwordEncrypt.py
+# Enter a message to encrypt: hello world
+# Enter a message to Decrypt: <encrypted_text>
+```
+
+---
+
+### 6. 📱 QR Code Generator (`qr.py`)
+
+A minimal QR code generator that converts any URL or text into a `.png` QR image.
+
+#### Features
+- Takes any URL or text as input
+- Generates and saves the QR code as `qrcode.png`
+
+#### Requirements
+```
+qrcode
+```
+
+#### Usage
+```bash
+python qr.py
+# Enter the URL: https://example.com
+```
+
+---
+
+### 7. 🌦️ Weather App (`weather.py`)
+
+A Tkinter GUI weather application that fetches real-time weather data via the **OpenWeatherMap API** and displays weather-condition images.
+
+#### Features
+- Enter any city name to get live weather
+- Displays temperature (°C), humidity, weather description, and wind speed
+- Shows contextual weather images based on temperature ranges (Freeze / Chill / Rainy / Mild / Hot / Very Hot)
+
+#### Requirements
+```
+requests
+Pillow
+tkinter (built-in with Python)
+OpenWeatherMap API key
+```
+
+> **Note:** Replace `"ADD YOUR API KEY"` in the script with your [OpenWeatherMap API key](https://openweathermap.org/api). Also place the weather images (`freeze.png`, `chill.png`, `rain.png`, `mild.png`, `warm.jpg`, `hot.png`) in the same directory.
+
+#### Usage
+```bash
+python weather.py
+```
+
+---
+
+## ⚙️ Installation
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/tharshankarthick/Python-Projects.git
+   cd Python-Projects
+   ```
+
+2. Install dependencies:
+   ```bash
+   pip install Pillow opencv-python numpy pytesseract qrcode matplotlib requests
+   ```
+
+3. For the Sudoku solver, install [Tesseract OCR](https://github.com/UB-Mannheim/tesseract/wiki) separately.
+
+---
+
+## 🛠️ Tech Stack
+
+| Project | Libraries Used |
+|--------|----------------|
+| `resize.py` | `Pillow (PIL)`, `os` |
+| `suduko.py` | `opencv-python`, `numpy`, `pytesseract`, `ast`, `os` |
+| `time.py` | `time`, `datetime` (built-in) |
+| `expenseTracker.py` | `matplotlib` |
+| `passwordEncrypt.py` | `random`, `string` (built-in) |
+| `qr.py` | `qrcode` |
+| `weather.py` | `requests`, `Pillow`, `tkinter` |
+
+---
+
+## 👤 Author
+
+**Tharshan Karthick**  
+GitHub: [@tharshankarthick](https://github.com/tharshankarthick)
