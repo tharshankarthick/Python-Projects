@@ -199,6 +199,39 @@ python weather.py
 
 ---
 
+### 8. 🛡️ CipherLab (`Cipher_Lab/main.py`)
+
+A modern, beginner-friendly cybersecurity learning and experimentation desktop application built with **PyQt6**, **MySQL**, and Python's **cryptography** library.
+
+#### Features
+- **Dashboard** with live MySQL statistics, recent activity feed, and quick-access tools
+- **Classical Encryption:** Caesar Cipher and Vigenère Cipher (educational only)
+- **Modern Encryption:** Authenticated **AES-256-GCM** text encryption/decryption with random nonces
+- **Hash Generator:** **SHA-256** and **SHA-512** with constant-time hash verification
+- **Digital Signatures:** **RSA-2048** key generation, **RSA-PSS + SHA-256** signing, and VALID/INVALID verification
+- **File Encryption:** AES-256-GCM `.clab` file encryption and decryption without overwriting originals
+- **Learning Centre:** 13 beginner-friendly cryptography lessons with MySQL progress tracking
+- **Activity History:** Privacy-safe MySQL activity log (never stores secrets, keys, or user messages)
+- **Settings:** Configure MySQL connection locally in `db_config.json` (excluded from Git)
+
+#### Requirements
+```
+PyQt6
+cryptography
+mysql-connector-python
+pyinstaller (optional, for building .exe)
+```
+
+> **Note:** See [`Cipher_Lab/README.md`](Cipher_Lab/README.md) for full setup and packaging instructions.
+
+#### Usage
+```bash
+cd Cipher_Lab
+python main.py
+```
+
+---
+
 ## ⚙️ Installation
 
 1. Clone the repository:
@@ -227,6 +260,7 @@ python weather.py
 | `passwordEncrypt.py` | `random`, `string` (built-in) |
 | `qr.py` | `qrcode` |
 | `weather.py` | `requests`, `Pillow`, `tkinter` |
+| `Cipher_Lab/main.py` | `PyQt6`, `cryptography`, `mysql-connector-python`, `hashlib` |
 
 ---
 
