@@ -1,0 +1,21 @@
+# Local database configuration (never commit real passwords)
+db_config.json
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# PyInstaller build outputs
+build/
+dist/
+*.spec
+
+# Private keys and encrypted files
+*.pem
+*.key
+*.clab
+
+# Virtual environments
+.venv/
+venv/
